@@ -1,0 +1,184 @@
+SMART ACADEMIC ASSESSMENT AND PROGRESSION MANAGEMENT SYSTEM (SAAPMS)
+README
+
+1. WHAT THE APPLICATION DOES
+
+SAAPMS is a small web application for one academic department.
+It keeps students, courses, terms, assessments and marks in MongoDB.
+It calculates course grades, semester GPA and cumulative GPA.
+It checks academic standing and progression using saved grading rules.
+It also supports result review, publication, audit records and PDF transcripts.
+The application is a local prototype. It is not connected to a real university.
+
+2. MAIN USER ROLES
+
+Admin          - creates user accounts, courses, terms and student records.
+Lecturer       - manages assessments and marks for assigned courses.
+Records officer - reviews and publishes results and checks records.
+Student        - views their own published academic results.
+
+3. TECHNOLOGIES
+
+Frontend: React and Vite
+Backend: Node.js and Express
+Database: MongoDB and Mongoose
+Login: bcryptjs password hashes and JSON Web Tokens
+CSV import: csv-parse
+PDF transcripts: PDFKit
+Tests: Node test runner, Playwright and axe-core (when test files are included)
+
+4. MAIN FOLDERS
+
+SAAPMS_Final/
+  backend/
+    models/          MongoDB data models
+    routes/          API routes
+    services/        grading, GPA, security and other functions
+    scripts/         admin setup and sample data scripts
+    tests/           backend tests, if included
+    package.json     backend packages and commands
+    .env.example     example settings (no real secrets)
+  frontend/
+    src/             React pages and API code
+    tests/           browser test file, if included
+    package.json     frontend packages and commands
+  database/          sample CSV files and example grading policy
+  test-results/      saved test results, if included
+  README.txt         this file
+  INSTALLATION.txt   installation and run steps
+
+MongoDB data is stored by MongoDB, not as JSON files in the database folder.
+The sample files in database/ are used for imports and examples.
+
+5. BEFORE RUNNING
+
+Node.js, npm and MongoDB Community Server must be installed.
+MongoDB Compass can be used to see the saved data.
+VS Code can be used to open and edit the project.
+A browser such as Chrome can be used to open the application.
+
+Follow INSTALLATION.txt for the first setup.
+
+6. DATABASE SETTINGS
+
+The backend needs a private file named backend/.env.
+This file is NOT included in a shared submission.
+The user must create it from backend/.env.example.
+The settings are:
+
+PORT                backend port, normally 5000
+MONGO_URI           MongoDB connection and database name
+FRONTEND_ORIGIN     address used to open the frontend
+JWT_SECRET          private secret for login tokens, 32 or more characters
+ADMIN_EMAIL         email of the initial administrator
+ADMIN_PASSWORD      initial administrator password, 12-128 characters
+DEMO_PASSWORD       password for sample accounts, 12 or more characters
+
+For the supplied Vite configuration the frontend address is:
+http://127.0.0.1:5173
+The backend API uses:
+http://localhost:5000/api/v1
+
+The FRONTEND_ORIGIN setting should match the actual browser address.
+Do not include real passwords or JWT secrets in a ZIP or screenshot.
+
+7. STARTING THE APPLICATION
+
+Open TWO terminals.
+
+Terminal 1, inside backend:
+  npm.cmd start
+
+Terminal 2, inside frontend:
+  npm.cmd run dev
+
+Open:
+  http://127.0.0.1:5173
+
+To check the backend, open:
+  http://localhost:5000/api/v1/health
+
+The health page should show that the database is connected.
+Keep both terminals open while using the application.
+
+8. SAMPLE USER ACCOUNTS
+
+Run the seed scripts after creating the private backend/.env file.
+
+Inside backend:
+  npm.cmd run seed:admin
+  npm.cmd run seed:demo
+
+The administrator uses ADMIN_EMAIL and ADMIN_PASSWORD from .env.
+The following sample accounts use DEMO_PASSWORD from .env:
+
+  lecturer@saapms.local
+  records@saapms.local
+  student@saapms.local
+
+The sample student account is linked to Sample Student 1.
+The seed scripts create fictional records only.
+The example grading policy is initially a draft and may need approval
+before grades are calculated in the normal application.
+
+9. 500-STUDENT SAMPLE DATABASE (OPTIONAL)
+
+For more sample records, run this inside backend:
+  npm.cmd run seed:500
+
+IMPORTANT: This uses the database named in MONGO_URI.
+It does NOT automatically choose saapms_500.
+For a separate database called saapms_500, follow INSTALLATION.txt.
+
+The basic 500-student script creates 2 courses and 1 term.
+If seedFull500.js and checkFull500.js were included in backend/scripts,
+those extra files can extend saapms_500 to 5 courses and 2 terms.
+They are not part of the original basic project ZIP.
+
+10. TESTING
+
+Backend tests are run from backend:
+  npm.cmd test
+
+The database API tests need a separate test database. In PowerShell:
+  $env:TEST_MONGO_URI="mongodb://127.0.0.1:27017/saapms_test"
+  npm.cmd test
+  Remove-Item Env:TEST_MONGO_URI
+
+IMPORTANT: Automated tests may erase and recreate saapms_test.
+Never use saapms or saapms_500 as TEST_MONGO_URI.
+
+If extra test scripts are included:
+  node tests/experiment-accuracy.js
+  node tests/performance.experiment.js
+
+The performance experiment also needs TEST_MONGO_URI to be set first.
+Results may be written in the test-results folder.
+
+For the frontend Playwright tests, see INSTALLATION.txt.
+The testing folder must exist before these extra commands can be used.
+
+11. KNOWN LIMITS
+
+The system was tested mainly with fictional records.
+It is not made for several institutions or real student-system integration.
+It does not use artificial intelligence to predict results.
+The browser accessibility check covered the login page, not every screen.
+No formal user rating survey was completed.
+The project was not tested as a live, public university system.
+
+12. FILES TO KEEP WHEN SUBMITTING
+
+Keep backend and frontend source code, package.json, package-lock.json,
+backend/.env.example, the required scripts, and the sample database files.
+Keep the test source files and saved test evidence where available.
+Keep README.txt and INSTALLATION.txt in the main project folder.
+
+Do NOT submit:
+  backend/.env
+  any other .env file with real secrets
+  frontend/node_modules or backend/node_modules
+  private passwords or live student data
+
+A new user can reinstall node_modules with npm.cmd install.
+The .env file can be created by following INSTALLATION.txt.
